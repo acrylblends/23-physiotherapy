@@ -6,12 +6,12 @@ Status: built (2026-12-19). 2026-12-19.
 
 One ACRYL Blend for a physiotherapy practice: a public website (German first, English second), online booking, and a practice admin behind sign-in for the team. Demo content is the fictional practice "Physiotherapie Muster, Wien" with invented people, address, phone, prices and a demo prescription; no real patient data. The Blend is the template for a real physiotherapy practice: facts, texts, treatments and media are changed in the admin, not in code.
 
-Built with the current framework: create-blends 1.7.55, every feature is a Cordis plugin folder `plugins/<name>/` with a row in `blend.yaml`; `src/` only composes the app; data on the `db` port (SQLite); `@acryldev/webboxes-kit` 0.2.0 for `permissions.may`. Runs standalone (`npm start`), in the ACRYL frame (`npm run dev`), and as a WebBoxes.ai box.
+Built with the current framework: create-blends 1.7.55, every feature is a Cordis plugin folder `plugins/<name>/` with a row in `blend.yaml`; `src/` only composes the app; data on the `db` port (SQLite); `@acryldev/webboxes-kit` 0.2.1 for `permissions.may`. Runs standalone (`npm start`), in the ACRYL frame (`npm run dev`), and as a WebBoxes.ai box.
 
 ## Reused from 23-dental-clinic
 
 - Booking engine: pure availability (`plugins/booking/domain.ts`), lifecycle (request, accept, cancel, move, complete, no-show, hold expiry, reminders), conflict-safe transaction, calendar file, emails.
-- Setup code, team accounts, password resets (single-use emailed link, 30 minutes), admin shell and pages, therapist profiles (edit and add), content editor and hero media, proposals approval, signed broker call verification for the HTTP agent operations (`call-signature.ts`, TD-013).
+- Setup code, team accounts, password resets (single-use emailed link, 30 minutes), admin shell and pages, therapist profiles (edit and add), content editor and hero media, proposals approval, HTTP agent operations served through `@acryldev/webboxes-kit` 0.2.1 `kit.handle` in a box (signed broker calls at `/operations/<name>` and `/app/operations/<name>`).
 - German-first structure, legal pages, cookie consent and consent-gated external media, light/dark theme, tests under three timezones, 390/1440 px screenshots.
 
 ## Physiotherapy specifics
@@ -32,7 +32,7 @@ Built with the current framework: create-blends 1.7.55, every feature is a Cordi
 ## Plugins added
 
 - `series` (service `ctx.series`): validate/store/discard prescription files, create series, resolve a series code for a booking (email match, remaining > 0), usage query, list/get, demo series seed and cleanup.
-- `box` (service `ctx.box`): `permissions.may(request, 'box.admin')` via `@acryldev/webboxes-kit` 0.2.0 in a box; false locally.
+- `box` (service `ctx.box`): `permissions.may(request, 'box.admin')` via `@acryldev/webboxes-kit` 0.2.1 in a box; false locally.
 - `admin-series`: `/admin/serien` list and `/admin/serien/verordnung/:id` download.
 
 ## Verification
