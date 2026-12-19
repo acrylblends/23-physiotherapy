@@ -81,8 +81,8 @@ export function renderBookingMail(input: BookingMailInput): RenderedMail {
     input.seriesCode === undefined
       ? []
       : de
-        ? [`Serie: ${input.seriesCode} · noch ${String(input.seriesRemaining ?? 0)} von ${String(input.seriesTotal ?? 0)} Einheiten`]
-        : [`Series: ${input.seriesCode} · ${String(input.seriesRemaining ?? 0)} of ${String(input.seriesTotal ?? 0)} sessions left`]
+        ? [`Serie: ${input.seriesCode} · ${String(input.seriesRemaining ?? 0)} von ${String(input.seriesTotal ?? 0)} Einheiten noch frei zum Buchen`]
+        : [`Series: ${input.seriesCode} · ${String(input.seriesRemaining ?? 0)} of ${String(input.seriesTotal ?? 0)} sessions still free to book`]
   const visitLine = input.visitAddress === undefined ? [] : de ? [`Hausbesuch-Adresse: ${input.visitAddress}`] : [`Home visit address: ${input.visitAddress}`]
   const details = de
     ? [

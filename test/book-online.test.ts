@@ -362,10 +362,15 @@ test('a new prescription is stored privately and creates a series; wrong types a
 
   const confirmation = await (await get(app, ok.headers.get('location') ?? '')).text()
   assert.match(confirmation, new RegExp(series.code))
-  assert.match(confirmation, /Noch 5 von 6 Einheiten/)
+  assert.match(confirmation, /5 von 6 Einheiten noch frei zum Buchen/)
+  assert.doesNotMatch(confirmation, /Noch 5 von 6 Einheiten/, 'the wording counts bookings, not finished treatments')
+  // The English page uses the same booking wording.
+  const english = await (await get(app, `/en/booking/confirmed/${record.reference}?t=${record.manageToken}`)).text()
+  assert.match(english, /5 of 6 sessions still free to book/)
+  assert.doesNotMatch(english, /5 of 6 sessions left/)
 
   const outbox = await app.root.db.get<{ text: string }>('SELECT text FROM mail_outbox ORDER BY id DESC LIMIT 1')
-  assert.match(outbox!.text, new RegExp(`Serie: ${series.code} · noch 5 von 6 Einheiten`))
+  assert.match(outbox!.text, new RegExp(`Serie: ${series.code} · 5 von 6 Einheiten noch frei zum Buchen`))
 
   // The prescription is served only through the admin route: refused without a session, served with one.
   const noSession = await get(app, `/admin/serien/verordnung/${series.prescription!.id}`)
