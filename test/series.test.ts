@@ -186,7 +186,7 @@ test('in a box the prescription route asks permissions.may box.admin; locally on
   const previous = { url: process.env.WEBBOXES_BROKER_URL, token: process.env.WEBBOXES_BOX_TOKEN, id: process.env.WEBBOX_ID, fetch: globalThis.fetch }
   const calls: Array<{ url: string; body: unknown; authorization: string | null }> = []
   process.env.WEBBOXES_BROKER_URL = 'http://broker.test'
-  process.env.WEBBOXES_BOX_TOKEN = 'wbx_box_00000000-0000-0000-0000-000000000001_box-secret'
+  process.env.WEBBOXES_BOX_TOKEN = 'wbx_box_00000000-0000-0000-0000-000000000001_test'
   process.env.WEBBOX_ID = 'box-1'
   globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
@@ -205,7 +205,7 @@ test('in a box the prescription route asks permissions.may box.admin; locally on
     assert.equal(allowed.headers.get('cache-control'), 'private, no-store')
     const bytes = new Uint8Array(await allowed.arrayBuffer())
     assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), '%PDF-')
-    assert.ok(calls.some((call) => call.url === 'http://broker.test/box-1/permission' && call.authorization === 'Bearer wbx_box_00000000-0000-0000-0000-000000000001_box-secret' && JSON.stringify(call.body) === JSON.stringify({ proof: 'allow-proof', permission: 'box.admin' })))
+    assert.ok(calls.some((call) => call.url === 'http://broker.test/box-1/permission' && call.authorization === 'Bearer wbx_box_00000000-0000-0000-0000-000000000001_test' && JSON.stringify(call.body) === JSON.stringify({ proof: 'allow-proof', permission: 'box.admin' })))
   } finally {
     globalThis.fetch = previous.fetch
     if (previous.url === undefined) delete process.env.WEBBOXES_BROKER_URL
