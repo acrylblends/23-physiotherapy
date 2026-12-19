@@ -154,7 +154,7 @@ test('on a WebBoxes box the kit handle accepts signed calls at /operations and /
   delete process.env.WEBBOXES_WEBHOOK_SECRET
   delete process.env.WEBBOXES_ALLOW_UNSIGNED_CALLS
   const app = await booted()
-  const SECRET = 'MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY='
+  const SECRET = Buffer.from('0123456789abcdef'.repeat(2)).toString('base64')
   const secretBytes = Buffer.from(SECRET, 'base64')
   const envelope = { org: 'org-1', callerBox: 'box-1', person: 'user-1', rule: 'rule-1' }
   const envelopeHeaders = { 'webboxes-org': envelope.org, 'webboxes-caller-box': envelope.callerBox, 'webboxes-person': envelope.person, 'webboxes-rule': envelope.rule }
