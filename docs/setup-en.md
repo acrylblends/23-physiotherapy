@@ -44,15 +44,15 @@ Time plan as a guide:
 ## 1. Create and open the box
 
 1. Sign in at [webboxes.ai](https://webboxes.ai) and open the project the practice website should run in.
-2. Create a new box and choose `https://github.com/acrylblends/24-physiotherapy` as the source. Pick a lower-case name with hyphens, for example `physio-muster-wien`.
+2. Create a new box and choose `https://github.com/acrylblends/23-physiotherapy` as the source. Pick a lower-case name with hyphens, for example `physio-muster-wien`.
 3. Wait until the box is ready. The first build takes about a minute; repository boxes can take up to three minutes. If nothing appears, open the box logs.
 4. Open the app ("Open app" or `box_open_url`). The website runs in the box under `/app`. All admin addresses in this guide are relative to it: `/admin/anmeldung` is `/app/admin/anmeldung` in the box.
 
 To test on your own machine (no box, no `/app` prefix):
 
 ```sh
-git clone https://github.com/acrylblends/24-physiotherapy
-cd 24-physiotherapy
+git clone https://github.com/acrylblends/23-physiotherapy
+cd 23-physiotherapy
 npm install
 npm start        # prints the address, normally http://127.0.0.1:3100
 ```
